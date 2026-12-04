@@ -293,10 +293,10 @@
     // Kickstart worker pool
     pumpQueue();
 
-    // Safety fallback: Never keep user stuck behind loader more than 2.5 seconds
+    // Safety fallback: Never keep user stuck behind loader
     setTimeout(() => {
       revealSite();
-    }, 2500);
+    }, MIN_LOADER_DURATION + 1500);
 
     // Smooth Parallax Fade-Out for Hero Text as user scrolls down
     gsap.to('.hero-content-layer', {
