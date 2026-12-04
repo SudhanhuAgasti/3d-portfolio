@@ -331,8 +331,9 @@
       scrollTrigger: {
         trigger: document.body,
         start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.6,
+        end: () => ScrollTrigger.maxScroll(window),
+        scrub: 1.4,
+        invalidateOnRefresh: true,
       },
       onUpdate: scheduleRender,
     });
