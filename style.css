@@ -1787,23 +1787,34 @@ body {
 
 @media (max-width: 768px) {
     .contact-envelope-stage {
-        margin-bottom: 36px;
+        width: 100vw;
+        max-width: none;
+        margin-left: calc(-50vw + 50%);
+        margin-bottom: 40px;
+        overflow: hidden;
+        padding: 18px 0;
+    }
+
+    .contact-envelope-bg {
+        transform: scale(1.14);
+        min-height: 250px;
+        object-fit: contain;
     }
 
     .contact-envelope-overlay {
-        inset: 12% 11% 12% 11%;
-        padding: 10px 8px;
-        gap: 6px;
+        inset: 8% 10%;
+        padding: 12px 10px;
+        gap: 8px;
     }
 
     .contact-envelope-overlay .section-kicker {
-        font-size: 0.6rem;
+        font-size: 0.68rem;
         margin-bottom: 0;
     }
 
     .contact-envelope-overlay .cta-headline {
-        font-size: clamp(0.95rem, 4.2vw, 1.35rem);
-        margin: 2px 0 4px;
+        font-size: clamp(1.15rem, 5vw, 1.55rem);
+        margin: 2px 0 6px;
         line-height: 1.15;
     }
 
@@ -1816,15 +1827,15 @@ body {
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 8px;
+        gap: 10px;
         margin-top: 4px;
     }
 
     .contact-envelope-overlay .btn,
     .contact-envelope-overlay .btn-sm {
         width: auto !important;
-        padding: 5px 12px;
-        font-size: 0.7rem;
+        padding: 7px 14px;
+        font-size: 0.76rem;
     }
 }
 
