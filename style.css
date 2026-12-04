@@ -1726,8 +1726,6 @@ body {
     justify-content: center;
     text-align: center;
     padding: clamp(10px, 2vw, 24px);
-    background: radial-gradient(ellipse at center, rgba(6, 10, 20, 0.78) 0%, rgba(6, 10, 20, 0.42) 68%, transparent 100%);
-    border-radius: 20px;
     z-index: 2;
     overflow: hidden;
 }
