@@ -160,7 +160,7 @@
    */
   let hasRevealedUI = false;
   let minLoaderElapsed = false;
-  const MIN_LOADER_DURATION = 6800;
+  const MIN_LOADER_DURATION = 1200;
   const loaderStartTime = performance.now();
 
   const tryRevealSite = () => {

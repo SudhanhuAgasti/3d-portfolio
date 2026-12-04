@@ -236,46 +236,11 @@ body {
 }
 
 .loader-runner-img {
-    height: 34px;
+    height: 36px;
     width: auto;
     display: block;
     filter: drop-shadow(0 0 12px rgba(0, 255, 170, 0.65));
-    animation: runnerStride 0.34s ease-in-out infinite alternate;
-}
-
-.runner-legs {
-    position: relative;
-    width: 44px;
-    height: 28px;
-    margin-top: -6px;
-    filter: drop-shadow(0 0 8px rgba(0, 255, 170, 0.55));
-}
-
-.runner-legs-svg {
-    display: block;
-    overflow: visible;
-}
-
-.leg-group {
-    transform-origin: 18px 2px;
-}
-
-.leg-front {
-    animation: legSwingA 0.34s ease-in-out infinite alternate;
-}
-
-.leg-back {
-    animation: legSwingB 0.34s ease-in-out infinite alternate;
-}
-
-@keyframes legSwingA {
-    0% { transform: rotate(-32deg); }
-    100% { transform: rotate(36deg); }
-}
-
-@keyframes legSwingB {
-    0% { transform: rotate(36deg); }
-    100% { transform: rotate(-32deg); }
+    animation: runnerStride 0.38s ease-in-out infinite alternate;
 }
 
 @keyframes runnerStride {
@@ -885,15 +850,14 @@ body {
     border: 1.5px solid rgba(0, 255, 170, 0.45);
     border-radius: var(--radius-lg);
     padding: clamp(24px, 4vw, 36px);
-    backdrop-filter: blur(14px) saturate(160%);
-    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45),
         0 0 18px rgba(0, 255, 170, 0.12),
         inset 0 0 12px rgba(0, 255, 170, 0.06);
     transition: transform var(--transition-smooth), border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
     position: relative;
     overflow: hidden;
-    will-change: transform, opacity;
 }
 
 .glass-panel::before {
