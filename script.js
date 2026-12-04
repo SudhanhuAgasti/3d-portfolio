@@ -345,13 +345,13 @@
     if (window.matchMedia('(hover: none)').matches) return;
 
     const cursorDot = document.querySelector('.cursor-dot');
-    const cursorRing = document.querySelector('.cursor-ring');
-    if (!cursorDot || !cursorRing) return;
+    const cursorAura = document.querySelector('.cursor-aura');
+    if (!cursorDot || !cursorAura) return;
 
     let mouseX = window.innerWidth / 2;
     let mouseY = window.innerHeight / 2;
-    let ringX = mouseX;
-    let ringY = mouseY;
+    let auraX = mouseX;
+    let auraY = mouseY;
 
     window.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
@@ -359,11 +359,11 @@
       cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
     }, { passive: true });
 
-    // Smooth RAF trailing ring
+    // Smooth RAF trailing ambient aura
     const renderCursor = () => {
-      ringX += (mouseX - ringX) * 0.15;
-      ringY += (mouseY - ringY) * 0.15;
-      cursorRing.style.transform = `translate(${ringX}px, ${ringY}px)`;
+      auraX += (mouseX - auraX) * 0.14;
+      auraY += (mouseY - auraY) * 0.14;
+      cursorAura.style.transform = `translate(${auraX}px, ${auraY}px)`;
       requestAnimationFrame(renderCursor);
     };
     requestAnimationFrame(renderCursor);
@@ -434,6 +434,9 @@
     // Desktop nav smooth jump + immediate active color state on click
     const navItems = Array.from(document.querySelectorAll('.nav-links .nav-item'));
     const desktopLinks = document.querySelectorAll('.nav-links a, .brand-link');
+    let isProgrammaticScroll = false;
+    let programmaticTimer = null;
+
     desktopLinks.forEach((link) => {
       link.addEventListener('click', (e) => {
         const targetId = link.getAttribute('href');
@@ -442,6 +445,11 @@
           if (link.classList.contains('nav-item')) {
             navItems.forEach((item) => item.classList.remove('is-active'));
             link.classList.add('is-active');
+            isProgrammaticScroll = true;
+            clearTimeout(programmaticTimer);
+            programmaticTimer = setTimeout(() => {
+              isProgrammaticScroll = false;
+            }, 1300);
           }
           scrollToSection(targetId, -70);
         }
@@ -458,10 +466,11 @@
       if (navbar) {
         navbar.classList.toggle('is-scrolled', window.scrollY > 30);
       }
-      const scrollPos = window.scrollY + 140;
+      if (isProgrammaticScroll) return;
+
       let activeId = null;
       sections.forEach((sec) => {
-        if (scrollPos >= sec.offsetTop) {
+        if (sec.getBoundingClientRect().top <= 160) {
           activeId = `#${sec.id}`;
         }
       });

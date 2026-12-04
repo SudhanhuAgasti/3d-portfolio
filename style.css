@@ -129,21 +129,22 @@ body {
         transition: transform 0.1s ease;
     }
 
-    .cursor-ring {
+    .cursor-aura {
         position: absolute;
-        width: 36px;
-        height: 36px;
-        border: 1px solid rgba(255, 255, 255, 0.45);
+        width: 110px;
+        height: 110px;
         border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 255, 170, 0.22) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 72%);
         transform: translate(-50%, -50%);
-        transition: width 0.3s var(--ease-out-expo), height 0.3s var(--ease-out-expo), border-color 0.3s;
+        pointer-events: none;
+        filter: blur(6px);
+        transition: width 0.3s var(--ease-out-expo), height 0.3s var(--ease-out-expo), opacity 0.3s;
     }
 
-    body.is-hovering .cursor-ring {
-        width: 54px;
-        height: 54px;
-        border-color: var(--accent);
-        background: rgba(0, 255, 170, 0.08);
+    body.is-hovering .cursor-aura {
+        width: 150px;
+        height: 150px;
+        background: radial-gradient(circle, rgba(0, 255, 170, 0.34) 0%, rgba(56, 189, 248, 0.14) 50%, transparent 75%);
     }
 }
 
