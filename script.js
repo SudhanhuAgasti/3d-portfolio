@@ -487,9 +487,9 @@
    * 6. ScrollTrigger Sequential Card Unfold & Stacking Deck Architecture
    */
   const initScrollReveals = () => {
-    // 0. Hero Headline Per-Letter Wave Hover Effect
+    // 0. Hero Headline Per-Letter Wave Effect (Desktop Hover + Mobile Touch)
     const heroLines = document.querySelectorAll('.hero-headline .line-reveal');
-    if (heroLines.length && !window.matchMedia('(hover: none)').matches) {
+    if (heroLines.length) {
       heroLines.forEach((line) => {
         const text = line.textContent;
         line.textContent = '';
@@ -503,33 +503,53 @@
           chars.push(span);
         }
 
-        chars.forEach((charEl, idx) => {
-          charEl.addEventListener('mouseenter', () => {
-            chars.forEach((target, tIdx) => {
-              const dist = Math.abs(tIdx - idx);
-              let lift = 0;
-              if (dist === 0) lift = -18;
-              else if (dist === 1) lift = -11;
-              else if (dist === 2) lift = -5;
+        const triggerWaveAt = (idx) => {
+          chars.forEach((target, tIdx) => {
+            const dist = Math.abs(tIdx - idx);
+            let lift = 0;
+            if (dist === 0) lift = -18;
+            else if (dist === 1) lift = -11;
+            else if (dist === 2) lift = -5;
 
-              gsap.to(target, {
-                y: lift,
-                duration: 0.28,
-                ease: 'power2.out',
-                overwrite: 'auto',
-              });
+            gsap.to(target, {
+              y: lift,
+              duration: 0.28,
+              ease: 'power2.out',
+              overwrite: 'auto',
             });
           });
-        });
+        };
 
-        line.addEventListener('mouseleave', () => {
+        const resetWave = () => {
           gsap.to(chars, {
             y: 0,
             duration: 0.55,
             ease: 'elastic.out(1, 0.5)',
             overwrite: 'auto',
           });
+        };
+
+        chars.forEach((charEl, idx) => {
+          charEl.addEventListener('mouseenter', () => triggerWaveAt(idx));
         });
+
+        line.addEventListener('mouseleave', resetWave);
+
+        // Mobile & Tablet Touch Support
+        const handleTouch = (e) => {
+          const touch = e.touches[0];
+          if (!touch) return;
+          const el = document.elementFromPoint(touch.clientX, touch.clientY);
+          const idx = chars.indexOf(el);
+          if (idx !== -1) {
+            triggerWaveAt(idx);
+          }
+        };
+
+        line.addEventListener('touchstart', handleTouch, { passive: true });
+        line.addEventListener('touchmove', handleTouch, { passive: true });
+        line.addEventListener('touchend', resetWave, { passive: true });
+        line.addEventListener('touchcancel', resetWave, { passive: true });
       });
     }
 
