@@ -160,7 +160,7 @@
    */
   let hasRevealedUI = false;
   let minLoaderElapsed = false;
-  const MIN_LOADER_DURATION = 2400;
+  const MIN_LOADER_DURATION = 3400;
   const loaderStartTime = performance.now();
 
   const tryRevealSite = () => {
@@ -194,7 +194,7 @@
     const combinedProgress = Math.floor(Math.min(timeRatio, assetRatio) * 100);
 
     if (progressBar) progressBar.style.width = `${combinedProgress}%`;
-    if (percentText) percentText.textContent = `${combinedProgress}%`;
+    if (percentText) percentText.textContent = `${String(combinedProgress).padStart(2, '0')}%`;
 
     if (loaderStatus) {
       if (timeRatio < 0.35) {
