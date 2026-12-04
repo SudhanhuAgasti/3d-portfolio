@@ -156,14 +156,23 @@
   };
 
   /**
-   * Dismiss Preloader & Reveal Canvas Smoothly
+   * Dismiss Preloader & Reveal Canvas Smoothly (with minimum showcase duration)
    */
   let hasRevealedUI = false;
+  let minLoaderElapsed = false;
+  const MIN_LOADER_DURATION = 2400;
+  const loaderStartTime = performance.now();
+
+  const tryRevealSite = () => {
+    if (hasRevealedUI || !minLoaderElapsed || loadedCount < CONFIG.criticalThreshold) return;
+    revealSite();
+  };
+
   const revealSite = () => {
     if (hasRevealedUI) return;
     hasRevealedUI = true;
 
-    if (loaderStatus) loaderStatus.textContent = 'System Ready.';
+    if (loaderStatus) loaderStatus.textContent = 'SYSTEM READY.';
     if (progressBar) progressBar.style.width = '100%';
     if (percentText) percentText.textContent = '100%';
 
@@ -173,25 +182,46 @@
       }
       render();
       ScrollTrigger.refresh();
-    }, 250);
+    }, 300);
   };
+
+  // Smooth deterministic preloader animation over MIN_LOADER_DURATION
+  const animateLoaderProgress = () => {
+    if (hasRevealedUI) return;
+    const elapsed = performance.now() - loaderStartTime;
+    const timeRatio = Math.min(1, elapsed / MIN_LOADER_DURATION);
+    const assetRatio = Math.min(1, loadedCount / CONFIG.criticalThreshold);
+    const combinedProgress = Math.floor(Math.min(timeRatio, assetRatio) * 100);
+
+    if (progressBar) progressBar.style.width = `${combinedProgress}%`;
+    if (percentText) percentText.textContent = `${combinedProgress}%`;
+
+    if (loaderStatus) {
+      if (timeRatio < 0.35) {
+        loaderStatus.textContent = 'INITIALIZING 3D ENGINE...';
+      } else if (timeRatio < 0.72) {
+        loaderStatus.textContent = 'STREAMING CANVAS FRAMES...';
+      } else if (timeRatio < 0.98) {
+        loaderStatus.textContent = 'CALIBRATING SHADERS...';
+      }
+    }
+
+    if (timeRatio >= 1) {
+      minLoaderElapsed = true;
+      tryRevealSite();
+    } else {
+      requestAnimationFrame(animateLoaderProgress);
+    }
+  };
+  requestAnimationFrame(animateLoaderProgress);
 
   /**
    * Preloader progress handler with Fast First-Paint Strategy
    */
   const onImageLoad = () => {
     loadedCount++;
-    
-    // Smooth progress indicator
-    if (!hasRevealedUI) {
-      const initialProgress = Math.min(Math.floor((loadedCount / CONFIG.criticalThreshold) * 100), 100);
-      if (progressBar) progressBar.style.width = `${initialProgress}%`;
-      if (percentText) percentText.textContent = `${initialProgress}%`;
-
-      // Instant First Paint: As soon as the first critical batch (15 frames) is ready, unveil site!
-      if (loadedCount >= CONFIG.criticalThreshold) {
-        revealSite();
-      }
+    if (!hasRevealedUI && loadedCount >= CONFIG.criticalThreshold) {
+      tryRevealSite();
     }
   };
 
@@ -398,6 +428,32 @@
         }
       });
     });
+
+    // Navbar scrolled state & Scroll-Spy active pill highlighting
+    const navbar = document.getElementById('nav');
+    const navItems = Array.from(document.querySelectorAll('.nav-links .nav-item'));
+    const sections = navItems
+      .map((item) => document.querySelector(item.getAttribute('href')))
+      .filter(Boolean);
+
+    const updateNavState = () => {
+      if (navbar) {
+        navbar.classList.toggle('is-scrolled', window.scrollY > 30);
+      }
+      const scrollPos = window.scrollY + 140;
+      let activeId = null;
+      sections.forEach((sec) => {
+        if (scrollPos >= sec.offsetTop) {
+          activeId = `#${sec.id}`;
+        }
+      });
+      navItems.forEach((item) => {
+        item.classList.toggle('is-active', item.getAttribute('href') === activeId);
+      });
+    };
+
+    window.addEventListener('scroll', updateNavState, { passive: true });
+    updateNavState();
   };
 
   /**
