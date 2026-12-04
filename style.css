@@ -928,6 +928,19 @@ body {
     white-space: nowrap;
 }
 
+.wave-char {
+    display: inline-block;
+    will-change: transform;
+    cursor: default;
+}
+
+.accent-gradient .wave-char {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
 .accent-gradient {
     background: var(--accent-gradient);
     -webkit-background-clip: text;
@@ -1401,7 +1414,7 @@ body {
     z-index: 0;
 }
 
-.project-card > * {
+.project-card>* {
     position: relative;
     z-index: 1;
 }
@@ -1739,10 +1752,12 @@ body {
         top: calc(var(--header-height) + 16px) !important;
         z-index: 21;
     }
+
     .projects-showcase .project-card:nth-child(2) {
         top: calc(var(--header-height) + 36px) !important;
         z-index: 22;
     }
+
     .projects-showcase .project-card:nth-child(3) {
         top: calc(var(--header-height) + 56px) !important;
         z-index: 23;

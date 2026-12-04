@@ -464,6 +464,52 @@
    * 6. ScrollTrigger Sequential Card Unfold & Stacking Deck Architecture
    */
   const initScrollReveals = () => {
+    // 0. Hero Headline Per-Letter Wave Hover Effect
+    const heroLines = document.querySelectorAll('.hero-headline .line-reveal');
+    if (heroLines.length && !window.matchMedia('(hover: none)').matches) {
+      heroLines.forEach((line) => {
+        const text = line.textContent;
+        line.textContent = '';
+        const chars = [];
+
+        for (const ch of text) {
+          const span = document.createElement('span');
+          span.className = 'wave-char';
+          span.innerHTML = ch === ' ' ? '&nbsp;' : ch;
+          line.appendChild(span);
+          chars.push(span);
+        }
+
+        chars.forEach((charEl, idx) => {
+          charEl.addEventListener('mouseenter', () => {
+            chars.forEach((target, tIdx) => {
+              const dist = Math.abs(tIdx - idx);
+              let lift = 0;
+              if (dist === 0) lift = -18;
+              else if (dist === 1) lift = -11;
+              else if (dist === 2) lift = -5;
+
+              gsap.to(target, {
+                y: lift,
+                duration: 0.28,
+                ease: 'power2.out',
+                overwrite: 'auto',
+              });
+            });
+          });
+        });
+
+        line.addEventListener('mouseleave', () => {
+          gsap.to(chars, {
+            y: 0,
+            duration: 0.55,
+            ease: 'elastic.out(1, 0.5)',
+            overwrite: 'auto',
+          });
+        });
+      });
+    }
+
     // 1. Section Header Reveals
     const headers = document.querySelectorAll('.section-header');
     headers.forEach((header) => {
