@@ -85,6 +85,7 @@
   const progressBar = document.getElementById('loader-progress');
   const percentText = document.getElementById('loader-percent');
   const loaderStatus = document.getElementById('loader-status');
+  const loaderRunner = document.getElementById('loader-runner');
 
   /**
    * Resize Canvas with Device Pixel Ratio (Retina Display Sharpness)
@@ -160,7 +161,7 @@
    */
   let hasRevealedUI = false;
   let minLoaderElapsed = false;
-  const MIN_LOADER_DURATION = 3400;
+  const MIN_LOADER_DURATION = 5200;
   const loaderStartTime = performance.now();
 
   const tryRevealSite = () => {
@@ -194,6 +195,7 @@
     const combinedProgress = Math.floor(Math.min(timeRatio, assetRatio) * 100);
 
     if (progressBar) progressBar.style.width = `${combinedProgress}%`;
+    if (loaderRunner) loaderRunner.style.left = `${combinedProgress}%`;
     if (percentText) percentText.textContent = `${String(combinedProgress).padStart(2, '0')}%`;
 
     if (loaderStatus) {
