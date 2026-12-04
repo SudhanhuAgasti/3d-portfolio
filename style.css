@@ -339,14 +339,38 @@ body {
 .nav-item:hover {
     color: var(--text-primary);
     background: rgba(255, 255, 255, 0.06);
-    transform: translateY(-1px);
+}
+
+.nav-text-roll {
+    display: inline-flex;
+    flex-direction: column;
+    height: 1.3em;
+    line-height: 1.3em;
+    overflow: hidden;
+}
+
+.nav-text-roll span {
+    display: block;
+    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-text-roll span:last-child {
+    color: var(--accent);
+}
+
+.nav-item:hover .nav-text-roll span {
+    transform: translateY(-100%);
 }
 
 .nav-item.is-active {
-    color: var(--accent);
-    background: rgba(0, 255, 170, 0.1);
-    border-color: rgba(0, 255, 170, 0.32);
-    box-shadow: 0 0 14px rgba(0, 255, 170, 0.15);
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+}
+
+.nav-item.is-active .nav-idx {
+    color: #38bdf8;
 }
 
 .nav-idx {

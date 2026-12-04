@@ -417,13 +417,18 @@
       });
     });
 
-    // Desktop nav smooth jump
+    // Desktop nav smooth jump + immediate active color state on click
+    const navItems = Array.from(document.querySelectorAll('.nav-links .nav-item'));
     const desktopLinks = document.querySelectorAll('.nav-links a, .brand-link');
     desktopLinks.forEach((link) => {
       link.addEventListener('click', (e) => {
         const targetId = link.getAttribute('href');
         if (targetId && targetId.startsWith('#')) {
           e.preventDefault();
+          if (link.classList.contains('nav-item')) {
+            navItems.forEach((item) => item.classList.remove('is-active'));
+            link.classList.add('is-active');
+          }
           scrollToSection(targetId, -70);
         }
       });
@@ -431,7 +436,6 @@
 
     // Navbar scrolled state & Scroll-Spy active pill highlighting
     const navbar = document.getElementById('nav');
-    const navItems = Array.from(document.querySelectorAll('.nav-links .nav-item'));
     const sections = navItems
       .map((item) => document.querySelector(item.getAttribute('href')))
       .filter(Boolean);
