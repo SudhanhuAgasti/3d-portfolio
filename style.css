@@ -189,11 +189,11 @@ body {
 
 .loader-title {
     font-family: 'Orbitron', var(--font-heading);
-    font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
     font-weight: 800;
-    letter-spacing: 0.08em;
-    color: var(--text-primary);
-    text-shadow: 0 0 22px rgba(0, 255, 170, 0.35);
+    letter-spacing: 0.14em;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
 }
 
 .loader-sub {
@@ -1414,8 +1414,9 @@ body {
         radial-gradient(520px circle at var(--mouse-x, 85%) var(--mouse-y, 15%), rgba(0, 255, 170, 0.16), transparent 60%),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%2300ffaa' stroke-opacity='0.08' stroke-width='1.2'%3E%3Crect x='24' y='28' width='68' height='40' rx='10'/%3E%3Cpath d='M36 68 L30 78 L48 68'/%3E%3Ccircle cx='165' cy='55' r='18'/%3E%3Ccircle cx='165' cy='55' r='4' fill='%2300ffaa' fill-opacity='0.12'/%3E%3Cpath d='M92 48 L147 55 M165 73 L140 135 M58 68 L110 135' stroke-dasharray='4 4'/%3E%3Crect x='110' y='135' width='80' height='46' rx='12'/%3E%3Cpath d='M126 152 h44 M126 164 h28' stroke-opacity='0.12'/%3E%3Ccircle cx='42' cy='160' r='5' fill='%2338bdf8' fill-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E"),
         linear-gradient(135deg, rgba(14, 26, 44, 0.92) 0%, rgba(8, 14, 26, 0.96) 100%);
-    background-size: 100% 100%, 240px 240px, 100% 100%;
-    background-position: 0 0, right 12px top 10px, 0 0;
+    background-size: 100% 100%, 220px 220px, 100% 100%;
+    background-position: 0 0, right 24px top 18px, 0 0;
+    background-repeat: no-repeat;
 }
 
 .projects-showcase .project-card:nth-child(1)::after {
@@ -1430,8 +1431,9 @@ body {
         radial-gradient(520px circle at var(--mouse-x, 85%) var(--mouse-y, 15%), rgba(56, 189, 248, 0.16), transparent 60%),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='220' viewBox='0 0 240 220'%3E%3Cg fill='none' stroke='%2338bdf8' stroke-opacity='0.08' stroke-width='1.2'%3E%3Crect x='20' y='24' width='84' height='60' rx='6'/%3E%3Cpath d='M32 40 h58 M32 52 h42 M32 64 h50'/%3E%3Crect x='134' y='34' width='84' height='42' rx='6'/%3E%3Cpath d='M104 54 C118 54, 118 54, 134 54' stroke-dasharray='3 3'/%3E%3Crect x='45' y='118' width='150' height='72' rx='8'/%3E%3Cpath d='M62 138 h116 M62 154 h92 M62 170 h68'/%3E%3Cpath d='M176 76 L176 118' stroke-dasharray='3 3'/%3E%3C/g%3E%3C/svg%3E"),
         linear-gradient(135deg, rgba(16, 22, 46, 0.92) 0%, rgba(10, 12, 28, 0.96) 100%);
-    background-size: 100% 100%, 260px 240px, 100% 100%;
-    background-position: 0 0, right 16px top 12px, 0 0;
+    background-size: 100% 100%, 230px 210px, 100% 100%;
+    background-position: 0 0, right 24px top 18px, 0 0;
+    background-repeat: no-repeat;
 }
 
 .projects-showcase .project-card:nth-child(2)::after {
@@ -1444,10 +1446,11 @@ body {
     /* Student Management System: Academic dashboard grid + RBAC shield + analytics bars */
     background-image:
         radial-gradient(520px circle at var(--mouse-x, 85%) var(--mouse-y, 15%), rgba(0, 255, 170, 0.16), transparent 60%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='220' viewBox='0 0 240 220'%3E%3Cg fill='none' stroke='%2314b8a6' stroke-opacity='0.09' stroke-width='1.2'%3E%3Crect x='24' y='30' width='192' height='150' rx='10'/%3E%3Cpath d='M24 62 h192'/%3E%3Ccircle cx='42' cy='46' r='3' fill='%2314b8a6' fill-opacity='0.18'/%3E%3Ccircle cx='54' cy='46' r='3' fill='%2314b8a6' fill-opacity='0.18'/%3E%3Crect x='42' y='125' width='18' height='36' rx='2'/%3E%3Crect x='70' y='105' width='18' height='56' rx='2'/%3E%3Crect x='98' y='88' width='18' height='73' rx='2'/%3E%3Cpath d='M156 86 L186 98 V124 C186 142 171 154 156 160 C141 154 126 142 126 124 V98 Z'/%3E%3Cpath d='M146 122 l7 7 l14 -14'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='220' viewBox='0 0 240 220'%3E%3Cg fill='none' stroke='%2314b8a6' stroke-opacity='0.08' stroke-width='1.2'%3E%3Crect x='24' y='30' width='192' height='150' rx='10'/%3E%3Cpath d='M24 62 h192'/%3E%3Ccircle cx='42' cy='46' r='3' fill='%2314b8a6' fill-opacity='0.18'/%3E%3Ccircle cx='54' cy='46' r='3' fill='%2314b8a6' fill-opacity='0.18'/%3E%3Crect x='42' y='125' width='18' height='36' rx='2'/%3E%3Crect x='70' y='105' width='18' height='56' rx='2'/%3E%3Crect x='98' y='88' width='18' height='73' rx='2'/%3E%3Cpath d='M156 86 L186 98 V124 C186 142 171 154 156 160 C141 154 126 142 126 124 V98 Z'/%3E%3Cpath d='M146 122 l7 7 l14 -14'/%3E%3C/g%3E%3C/svg%3E"),
         linear-gradient(135deg, rgba(12, 28, 38, 0.92) 0%, rgba(8, 16, 24, 0.96) 100%);
-    background-size: 100% 100%, 260px 240px, 100% 100%;
-    background-position: 0 0, right 16px top 12px, 0 0;
+    background-size: 100% 100%, 230px 210px, 100% 100%;
+    background-position: 0 0, right 24px top 18px, 0 0;
+    background-repeat: no-repeat;
 }
 
 .projects-showcase .project-card:nth-child(3)::after {
