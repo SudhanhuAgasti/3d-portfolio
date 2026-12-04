@@ -51,13 +51,12 @@
     gsap.registerPlugin(ScrollTrigger);
 
     lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.075,
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.2,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.1,
     });
 
     // Connect Lenis to GSAP ScrollTrigger
@@ -311,18 +310,31 @@
       },
     });
 
-    // Scroll scrubbing animation across the entire document scroll
+    // Scroll scrubbing animation across the entire document scroll (60fps coalesced)
+    let lastRenderedFrame = -1;
+    let renderPending = false;
+    const scheduleRender = () => {
+      const targetFrame = Math.round(imageSeq.frame);
+      if (targetFrame === lastRenderedFrame || renderPending) return;
+      renderPending = true;
+      requestAnimationFrame(() => {
+        renderPending = false;
+        lastRenderedFrame = Math.round(imageSeq.frame);
+        imageSeq.frame = lastRenderedFrame;
+        render();
+      });
+    };
+
     gsap.to(imageSeq, {
       frame: CONFIG.frameCount - 1,
-      snap: 'frame',
       ease: 'none',
       scrollTrigger: {
         trigger: document.body,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 0.15,
+        scrub: 0.6,
       },
-      onUpdate: render,
+      onUpdate: scheduleRender,
     });
   };
 
