@@ -444,10 +444,58 @@
       );
     });
 
+    // 3. Technical Arsenal: Horizontal Right-to-Left Wavy Scroll-Linked Track
+    const skillsSection = document.getElementById('skills');
+    const skillsTrack = document.getElementById('skills-track');
+    if (skillsSection && skillsTrack) {
+      const skillCards = Array.from(skillsTrack.querySelectorAll('.skill-group'));
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion && skillCards.length) {
+        const getScrollDistance = () => {
+          const parentWidth = skillsTrack.parentElement
+            ? skillsTrack.parentElement.clientWidth
+            : window.innerWidth;
+          return Math.max(0, skillsTrack.scrollWidth - parentWidth + 40);
+        };
+
+        gsap.fromTo(
+          skillsTrack,
+          { x: () => Math.min(window.innerWidth * 0.22, 220) },
+          {
+            x: () => -getScrollDistance(),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: skillsSection,
+              start: 'top top',
+              end: () => `+=${Math.max(getScrollDistance(), window.innerHeight * 1.1)}`,
+              pin: true,
+              scrub: 1,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const isMobile = window.innerWidth <= 768;
+                const amplitude = isMobile ? 16 : 28;
+                const tilt = isMobile ? 1.5 : 2.5;
+                const progress = self.progress;
+
+                skillCards.forEach((card, idx) => {
+                  const phase = progress * Math.PI * 3.5 + idx * 0.95;
+                  gsap.set(card, {
+                    y: Math.sin(phase) * amplitude,
+                    rotation: Math.cos(phase) * tilt,
+                  });
+                });
+              },
+            },
+          }
+        );
+      }
+    }
+
     const otherContainers = [
       '.about-grid',
       '.timeline-wrapper',
-      '.skills-grid',
       '.edu-grid',
       '.contact-cta'
     ];

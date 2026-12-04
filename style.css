@@ -1201,18 +1201,35 @@ body {
 }
 
 /* ==========================================================================
-   03. TECHNICAL SKILLS GRID
+   03. TECHNICAL SKILLS HORIZONTAL WAVE TRACK
    ========================================================================== */
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 22px;
+#skills {
+    overflow-x: clip;
 }
 
-.skill-group {
+.skills-wave-viewport {
+    width: 100%;
+    padding: 36px 0 44px;
+    overflow: visible;
+    position: relative;
+}
+
+.skills-track {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: clamp(18px, 2.8vw, 32px);
+    width: max-content;
+    will-change: transform;
+}
+
+.skills-track .skill-group {
+    flex: 0 0 clamp(290px, 30vw, 370px);
     display: flex;
     flex-direction: column;
     gap: 18px;
+    will-change: transform;
 }
 
 .group-header {
@@ -1599,8 +1616,8 @@ body {
         grid-template-columns: 1fr;
     }
 
-    .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .skills-track .skill-group {
+        flex: 0 0 42vw;
     }
 
     .projects-showcase .project-card:nth-child(1) {
@@ -1727,10 +1744,18 @@ body {
         align-self: flex-start;
     }
 
-    /* Skills Grid */
-    .skills-grid {
-        grid-template-columns: 1fr;
+    /* Skills Horizontal Wave Track */
+    .skills-wave-viewport {
+        padding: 24px 0 32px;
+    }
+
+    .skills-track {
         gap: 16px;
+    }
+
+    .skills-track .skill-group {
+        flex: 0 0 80vw;
+        max-width: 330px;
     }
 
     /* Projects Showcase Stacking */
