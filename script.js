@@ -424,6 +424,17 @@
     // Projects Stack: As each card scrolls up, the one below reveals and stacks over it
     const projectCards = document.querySelectorAll('.projects-showcase .project-card');
     projectCards.forEach((card) => {
+      // Cursor-tracking spotlight on project cards (desktop/hover devices)
+      if (!window.matchMedia('(hover: none)').matches) {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          card.style.setProperty('--mouse-x', `${x.toFixed(1)}%`);
+          card.style.setProperty('--mouse-y', `${y.toFixed(1)}%`);
+        }, { passive: true });
+      }
+
       gsap.fromTo(
         card,
         {

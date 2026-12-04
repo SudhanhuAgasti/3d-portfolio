@@ -1321,25 +1321,84 @@ body {
     margin-bottom: 24px;
     border-radius: var(--radius-lg);
     box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.6), 0 20px 48px rgba(0, 0, 0, 0.7);
-    background: linear-gradient(135deg, rgba(16, 24, 42, 0.88) 0%, rgba(10, 14, 26, 0.94) 100%);
+    background-color: rgba(10, 15, 28, 0.92);
+    background-image:
+        radial-gradient(520px circle at var(--mouse-x, 85%) var(--mouse-y, 15%), rgba(0, 255, 170, 0.14), transparent 60%),
+        linear-gradient(rgba(0, 255, 170, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 170, 0.035) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 14, 26, 0.96) 100%);
+    background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%;
     backdrop-filter: blur(18px) saturate(160%);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
     transition: transform var(--transition-smooth), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
+.project-card::after {
+    position: absolute;
+    right: clamp(18px, 3vw, 36px);
+    bottom: clamp(10px, 2vw, 22px);
+    font-family: var(--font-heading);
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(0, 255, 170, 0.06);
+    -webkit-text-stroke: 1px rgba(0, 255, 170, 0.12);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+
+.project-card > * {
+    position: relative;
+    z-index: 1;
+}
+
 .projects-showcase .project-card:nth-child(1) {
     top: calc(var(--header-height) + 20px);
     z-index: 21;
+    background-image:
+        radial-gradient(520px circle at var(--mouse-x, 85%) var(--mouse-y, 15%), rgba(0, 255, 170, 0.16), transparent 60%),
+        radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.12), transparent 45%),
+        linear-gradient(rgba(0, 255, 170, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 170, 0.035) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(14, 26, 44, 0.92) 0%, rgba(8, 14, 26, 0.96) 100%);
+    background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+}
+
+.projects-showcase .project-card:nth-child(1)::after {
+    content: '01';
 }
 
 .projects-showcase .project-card:nth-child(2) {
     top: calc(var(--header-height) + 45px);
     z-index: 22;
+    background-image:
+        radial-gradient(520px circle at var(--mouse-x, 85%) var(--mouse-y, 15%), rgba(56, 189, 248, 0.15), transparent 60%),
+        radial-gradient(circle at 90% 10%, rgba(99, 102, 241, 0.14), transparent 45%),
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(16, 22, 46, 0.92) 0%, rgba(10, 12, 28, 0.96) 100%);
+    background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+}
+
+.projects-showcase .project-card:nth-child(2)::after {
+    content: '02';
 }
 
 .projects-showcase .project-card:nth-child(3) {
     top: calc(var(--header-height) + 70px);
     z-index: 23;
+    background-image:
+        radial-gradient(520px circle at var(--mouse-x, 85%) var(--mouse-y, 15%), rgba(0, 255, 170, 0.15), transparent 60%),
+        radial-gradient(circle at 90% 10%, rgba(20, 184, 166, 0.14), transparent 45%),
+        linear-gradient(rgba(0, 255, 170, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 170, 0.035) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(12, 28, 38, 0.92) 0%, rgba(8, 16, 24, 0.96) 100%);
+    background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+}
+
+.projects-showcase .project-card:nth-child(3)::after {
+    content: '03';
 }
 
 .project-meta-top {
