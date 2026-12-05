@@ -463,10 +463,40 @@
       .map((item) => document.querySelector(item.getAttribute('href')))
       .filter(Boolean);
 
+    // Vertical Progress Spine Sync
+    const spineFill = document.getElementById('spine-fill');
+    const spineDots = Array.from(document.querySelectorAll('.progress-spine .spine-dot'));
+    const spineSections = spineDots
+      .map((dot) => document.querySelector(dot.getAttribute('href')))
+      .filter(Boolean);
+
+    spineDots.forEach((dot) => {
+      dot.addEventListener('click', (e) => {
+        e.preventDefault();
+        scrollToSection(dot.getAttribute('href'), -70);
+      });
+    });
+
     const updateNavState = () => {
       if (navbar) {
         navbar.classList.toggle('is-scrolled', window.scrollY > 30);
       }
+      if (spineFill) {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        spineFill.style.height = `${pct.toFixed(1)}%`;
+      }
+
+      let spineActiveId = '#hero';
+      spineSections.forEach((sec) => {
+        if (sec.getBoundingClientRect().top <= 200) {
+          spineActiveId = `#${sec.id}`;
+        }
+      });
+      spineDots.forEach((dot) => {
+        dot.classList.toggle('is-active', dot.getAttribute('href') === spineActiveId);
+      });
+
       if (isProgrammaticScroll) return;
 
       let activeId = null;
