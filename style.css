@@ -968,11 +968,12 @@ body {
     margin-top: 0;
     transform: translateY(-50%) rotate(18deg);
     z-index: 1;
-    opacity: 0.45;
+    opacity: 0.92;
     pointer-events: none;
-    background: rgba(4, 8, 16, 0.55);
-    border-top: 1px solid rgba(0, 255, 170, 0.22);
-    border-bottom: 1px solid rgba(0, 255, 170, 0.22);
+    background: rgba(4, 7, 14, 0.88);
+    border-top: 1px solid rgba(0, 255, 170, 0.45);
+    border-bottom: 1px solid rgba(0, 255, 170, 0.45);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
 }
 
 .marquee-track--reverse {
@@ -986,9 +987,14 @@ body {
 
 @media (max-width: 768px) {
     .hero-skills-marquee--diagonal {
-        transform: translateY(-50%) rotate(14deg);
-        opacity: 0.38;
-        padding: 8px 0;
+        top: auto;
+        bottom: 66px;
+        left: -6vw;
+        width: 112vw;
+        transform: rotate(3deg);
+        opacity: 0.92;
+        padding: 6px 0;
+        background: rgba(4, 7, 14, 0.9);
     }
 }
 
