@@ -988,13 +988,17 @@ body {
 @media (max-width: 768px) {
     .hero-skills-marquee--diagonal {
         top: auto;
-        bottom: 66px;
-        left: -6vw;
-        width: 112vw;
-        transform: rotate(3deg);
+        bottom: 74px;
+        left: -8vw;
+        width: 116vw;
+        transform: rotate(6.5deg);
         opacity: 0.92;
         padding: 6px 0;
         background: rgba(4, 7, 14, 0.9);
+    }
+
+    .hero-bottom {
+        margin-bottom: 64px !important;
     }
 }
 
