@@ -574,15 +574,36 @@
     // Projects Stack: As each card scrolls up, the one below reveals and stacks over it
     const projectCards = document.querySelectorAll('.projects-showcase .project-card');
     projectCards.forEach((card) => {
-      // Cursor-tracking spotlight on project cards (desktop/hover devices)
+      // Cursor-tracking spotlight + 3D magnetic perspective tilt on project cards (desktop/hover devices)
       if (!window.matchMedia('(hover: none)').matches) {
         card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
-          const x = ((e.clientX - rect.left) / rect.width) * 100;
-          const y = ((e.clientY - rect.top) / rect.height) * 100;
-          card.style.setProperty('--mouse-x', `${x.toFixed(1)}%`);
-          card.style.setProperty('--mouse-y', `${y.toFixed(1)}%`);
+          const relX = (e.clientX - rect.left) / rect.width;
+          const relY = (e.clientY - rect.top) / rect.height;
+          card.style.setProperty('--mouse-x', `${(relX * 100).toFixed(1)}%`);
+          card.style.setProperty('--mouse-y', `${(relY * 100).toFixed(1)}%`);
+
+          const rotateY = (relX - 0.5) * 6; // ±3 deg
+          const rotateX = (0.5 - relY) * 5; // ±2.5 deg
+          gsap.to(card, {
+            rotateX,
+            rotateY,
+            transformPerspective: 1000,
+            duration: 0.35,
+            ease: 'power2.out',
+            overwrite: 'auto',
+          });
         }, { passive: true });
+
+        card.addEventListener('mouseleave', () => {
+          gsap.to(card, {
+            rotateX: 0,
+            rotateY: 0,
+            duration: 0.5,
+            ease: 'power3.out',
+            overwrite: 'auto',
+          });
+        });
       }
 
       gsap.fromTo(
