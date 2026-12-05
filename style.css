@@ -949,6 +949,49 @@ body {
     pointer-events: auto;
 }
 
+.hero-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content-layer {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-skills-marquee--diagonal {
+    position: absolute;
+    top: 48%;
+    left: -15vw;
+    width: 135vw;
+    margin-left: 0;
+    margin-top: 0;
+    transform: translateY(-50%) rotate(18deg);
+    z-index: 1;
+    opacity: 0.45;
+    pointer-events: none;
+    background: rgba(4, 8, 16, 0.55);
+    border-top: 1px solid rgba(0, 255, 170, 0.22);
+    border-bottom: 1px solid rgba(0, 255, 170, 0.22);
+}
+
+.marquee-track--reverse {
+    animation: marqueeScrollReverse 32s linear infinite;
+}
+
+@keyframes marqueeScrollReverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+}
+
+@media (max-width: 768px) {
+    .hero-skills-marquee--diagonal {
+        transform: translateY(-50%) rotate(14deg);
+        opacity: 0.38;
+        padding: 8px 0;
+    }
+}
+
 .marquee-track {
     display: flex;
     gap: 16px;
