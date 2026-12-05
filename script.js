@@ -692,6 +692,116 @@
   };
 
   /**
+   * 7. Command Palette (Ctrl + K) & Toast Notifications
+   */
+  const initCommandPalette = () => {
+    const backdrop = document.getElementById('cmd-palette');
+    const trigger = document.getElementById('cmd-trigger');
+    const input = document.getElementById('cmd-input');
+    const list = document.getElementById('cmd-list');
+    const toast = document.getElementById('toast-banner');
+    if (!backdrop || !input || !list) return;
+
+    const items = Array.from(list.querySelectorAll('.cmd-item'));
+    let selectedIdx = 0;
+    let toastTimer = null;
+
+    const showToast = (msg) => {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2400);
+    };
+
+    const getVisibleItems = () => items.filter((el) => !el.hidden);
+
+    const updateSelection = (newIdx) => {
+      const visible = getVisibleItems();
+      if (!visible.length) return;
+      selectedIdx = (newIdx + visible.length) % visible.length;
+      items.forEach((el) => el.classList.remove('is-selected'));
+      visible[selectedIdx].classList.add('is-selected');
+      visible[selectedIdx].scrollIntoView({ block: 'nearest' });
+    };
+
+    const openPalette = () => {
+      backdrop.hidden = false;
+      input.value = '';
+      items.forEach((el) => { el.hidden = false; });
+      updateSelection(0);
+      setTimeout(() => input.focus(), 20);
+    };
+
+    const closePalette = () => {
+      backdrop.hidden = true;
+    };
+
+    const executeItem = (el) => {
+      if (!el) return;
+      const action = el.dataset.action;
+      const target = el.dataset.target;
+      closePalette();
+
+      if (action === 'scroll' && target) {
+        const targetEl = document.querySelector(target);
+        if (targetEl && lenis) lenis.scrollTo(targetEl, { offset: -70, duration: 1.1 });
+        else if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+      } else if (action === 'resume') {
+        const a = document.createElement('a');
+        a.href = 'Sudhanshu_Agasti_Resume.pdf';
+        a.download = 'Sudhanshu_Agasti_Resume.pdf';
+        a.click();
+        showToast('Downloading Sudhanshu_Agasti_Resume.pdf...');
+      } else if (action === 'copy-email') {
+        navigator.clipboard?.writeText('sudhanshuagasti588@gmail.com');
+        showToast('Email copied: sudhanshuagasti588@gmail.com');
+      } else if (action === 'link' && target) {
+        window.open(target, '_blank', 'noopener,noreferrer');
+      }
+    };
+
+    trigger?.addEventListener('click', openPalette);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closePalette();
+    });
+
+    items.forEach((el) => {
+      el.addEventListener('click', () => executeItem(el));
+    });
+
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      items.forEach((el) => {
+        const text = (el.textContent + ' ' + (el.dataset.keywords || '')).toLowerCase();
+        el.hidden = q.length > 0 && !text.includes(q);
+      });
+      updateSelection(0);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        backdrop.hidden ? openPalette() : closePalette();
+        return;
+      }
+      if (backdrop.hidden) return;
+      if (e.key === 'Escape') {
+        closePalette();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        updateSelection(selectedIdx + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        updateSelection(selectedIdx - 1);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        executeItem(getVisibleItems()[selectedIdx]);
+      }
+    });
+  };
+
+  /**
    * Bootstrap Application Lifecycle
    */
   const bootstrap = () => {
@@ -702,6 +812,7 @@
     initCustomCursor();
     initNavigation();
     initScrollReveals();
+    initCommandPalette();
 
     let resizeTimer = null;
     window.addEventListener('resize', () => {

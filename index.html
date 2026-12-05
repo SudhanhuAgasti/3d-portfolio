@@ -99,6 +99,10 @@
             </nav>
 
             <div class="nav-actions">
+                <button type="button" id="cmd-trigger" class="cmd-trigger-btn" aria-label="Open Command Palette (Ctrl+K)" title="Command Palette (Ctrl+K)">
+                    <i data-lucide="command"></i>
+                    <kbd>K</kbd>
+                </button>
                 <a href="Sudhanshu_Agasti_Resume.pdf" download="Sudhanshu_Agasti_Resume.pdf"
                     class="btn btn-primary btn-sm resume-btn" aria-label="Download Sudhanshu Agasti Resume">
                     <i data-lucide="download"></i>
@@ -852,6 +856,46 @@
         </section>
 
     </main>
+
+    <!-- Command Palette (Ctrl + K) -->
+    <div id="cmd-palette" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette" hidden>
+        <div class="cmd-modal">
+            <div class="cmd-header">
+                <i data-lucide="search" class="cmd-search-icon"></i>
+                <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command or search sections..." autocomplete="off" spellcheck="false">
+                <kbd class="cmd-esc">ESC</kbd>
+            </div>
+            <div class="cmd-list" id="cmd-list" role="listbox">
+                <button type="button" class="cmd-item is-selected" data-action="scroll" data-target="#about" data-keywords="about overview summary">
+                    <i data-lucide="user"></i><span>Go to About &amp; Summary</span><kbd>01</kbd>
+                </button>
+                <button type="button" class="cmd-item" data-action="scroll" data-target="#experience" data-keywords="experience work rooman career">
+                    <i data-lucide="briefcase"></i><span>Go to Work Experience</span><kbd>02</kbd>
+                </button>
+                <button type="button" class="cmd-item" data-action="scroll" data-target="#skills" data-keywords="skills technical arsenal tech stack">
+                    <i data-lucide="cpu"></i><span>Go to Technical Arsenal</span><kbd>03</kbd>
+                </button>
+                <button type="button" class="cmd-item" data-action="scroll" data-target="#projects" data-keywords="projects portfolio mystery cms student">
+                    <i data-lucide="folder-git-2"></i><span>Go to Featured Projects</span><kbd>04</kbd>
+                </button>
+                <button type="button" class="cmd-item" data-action="scroll" data-target="#contact" data-keywords="contact email call">
+                    <i data-lucide="mail"></i><span>Go to Contact</span><kbd>06</kbd>
+                </button>
+                <button type="button" class="cmd-item" data-action="resume" data-keywords="download resume cv pdf">
+                    <i data-lucide="download"></i><span>Download Resume (PDF)</span><kbd>PDF</kbd>
+                </button>
+                <button type="button" class="cmd-item" data-action="copy-email" data-keywords="copy email address sudhanshuagasti588">
+                    <i data-lucide="copy"></i><span>Copy Email Address</span><kbd>COPY</kbd>
+                </button>
+                <button type="button" class="cmd-item" data-action="link" data-target="https://github.com/SudhanhuAgasti" data-keywords="github profile code">
+                    <i data-lucide="external-link"></i><span>Open GitHub Profile</span><kbd>GH</kbd>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
 
     <!-- Lenis Smooth Scroll & GSAP CDN Dependencies -->
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
