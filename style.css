@@ -381,8 +381,16 @@ body {
 }
 
 .nav-item:hover {
-    color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.06);
+    color: var(--accent);
+    background: rgba(0, 255, 170, 0.08);
+    animation: navBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes navBounce {
+    0% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-5px) scale(1.06); }
+    70% { transform: translateY(2px) scale(0.98); }
+    100% { transform: translateY(-2px) scale(1.02); }
 }
 
 .nav-text-roll {
@@ -395,15 +403,10 @@ body {
 
 .nav-text-roll span {
     display: block;
-    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav-text-roll span:last-child {
-    color: var(--accent);
-}
-
-.nav-item:hover .nav-text-roll span {
-    transform: translateY(-100%);
+    display: none;
 }
 
 .nav-item.is-active {
