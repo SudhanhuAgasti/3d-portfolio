@@ -962,49 +962,6 @@ body {
     z-index: 2;
 }
 
-.hero-skills-marquee--diagonal {
-    position: absolute;
-    top: 48%;
-    left: -15vw;
-    width: 135vw;
-    margin-left: 0;
-    margin-top: 0;
-    transform: translateY(-50%) rotate(18deg);
-    z-index: 1;
-    opacity: 0.92;
-    pointer-events: none;
-    background: rgba(4, 7, 14, 0.88);
-    border-top: 1px solid rgba(0, 255, 170, 0.45);
-    border-bottom: 1px solid rgba(0, 255, 170, 0.45);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
-}
-
-.marquee-track--reverse {
-    animation: marqueeScrollReverse 32s linear infinite;
-}
-
-@keyframes marqueeScrollReverse {
-    0% { transform: translateX(-50%); }
-    100% { transform: translateX(0%); }
-}
-
-@media (max-width: 768px) {
-    .hero-skills-marquee--diagonal {
-        top: auto;
-        bottom: 74px;
-        left: -8vw;
-        width: 116vw;
-        transform: rotate(6.5deg);
-        opacity: 0.92;
-        padding: 6px 0;
-        background: rgba(4, 7, 14, 0.9);
-    }
-
-    .hero-bottom {
-        margin-bottom: 64px !important;
-    }
-}
-
 .marquee-track {
     display: flex;
     gap: 16px;
