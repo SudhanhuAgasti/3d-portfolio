@@ -435,11 +435,16 @@
     // Desktop nav smooth jump + immediate active color state on click
     const navItems = Array.from(document.querySelectorAll('.nav-links .nav-item'));
     const desktopLinks = document.querySelectorAll('.nav-links a, .brand-link');
+    const logoAudio = document.getElementById('logo-audio');
     let isProgrammaticScroll = false;
     let programmaticTimer = null;
 
     desktopLinks.forEach((link) => {
       link.addEventListener('click', (e) => {
+        if (link.classList.contains('brand-link') && logoAudio) {
+          logoAudio.currentTime = 0;
+          logoAudio.play().catch(() => {});
+        }
         const targetId = link.getAttribute('href');
         if (targetId && targetId.startsWith('#')) {
           e.preventDefault();
